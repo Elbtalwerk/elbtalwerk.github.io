@@ -58,7 +58,7 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:150px}.nav{gap:4px 14px}.nav .brand{flex-basis:100%;margin-bottom:6px}.nav a{font-size:15px;padding:6px 0}}
 </style>
 <header class="hero">
-  <nav class="nav"><a class="brand" href="index.html" aria-label="ELBTALWERK – Startseite"><img src="assets/signet-weiss.svg" alt=""><span><b>ELBTALWERK</b><small>DIGITAL &amp; MECHANIK</small></span></a><a href="#leistungen">3D-Druck</a><a href="#ablauf">Ablauf</a><a href="#schaerfen">Schärfen</a><a href="#gravur">Gravur</a><a class="k" href="#kontakt">Kontakt</a></nav>
+  <nav class="nav"><a class="brand" href="index.html" aria-label="ELBTALWERK – Startseite"><img src="assets/signet-weiss.svg" alt=""><span><b>ELBTALWERK</b><small>DIGITAL &amp; MECHANIK</small></span></a><a href="#leistungen">3D-Druck</a><a href="#preise">Preise</a><a href="#ablauf">Ablauf</a><a href="#schaerfen">Schärfen</a><a href="#gravur">Gravur</a><a class="k" href="#kontakt">Kontakt</a></nav>
   <div class="band" style="padding-bottom:0"><div class="wrap">
     <div style="padding-bottom:48px">
       <span class="eyebrow">Alles aus einer Hand.</span>
@@ -119,6 +119,27 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
     <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 L38 15 V31 L22 40 L6 31 V15z" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/><path d="M22 22 L38 15M22 22 V40M22 22 L6 15" stroke="var(--spark)" stroke-width="3"/></svg><h3>Prototypen</h3><p>Gehäuse, Funktionsmuster und Passproben, bevor teure Serienwerkzeuge bezahlt werden.</p></article>
     <article><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="16" width="28" height="20" rx="3" fill="var(--blue)"/><path d="M14 16 v-4 a8 8 0 0 1 16 0 v4" fill="none" stroke="var(--spark)" stroke-width="4"/></svg><h3>Einzelstücke & Kleinserien</h3><p>Organizer, Schilder, Modellbau und kleine Serien für Vereine und Betriebe.</p></article>
   </div>
+</div></section>
+
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.prices article{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.prices h3{margin-bottom:6px}
+.prices .from{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:condensed;font-weight:700;font-size:40px;line-height:1;color:var(--blue);margin:6px 0 10px}
+.prices .from small{font-size:20px;font-weight:600;color:var(--mut)}
+.prices p{margin:0;color:var(--mut)}
+.note{color:var(--mut);font-size:15px;margin:20px 0 0;max-width:52em}
+</style>
+<section class="band" id="preise"><div class="wrap">
+  <h2>Was es kostet</h2>
+  <p style="max-width:42em">Jeder Auftrag bekommt vorab einen Festpreis. Damit Sie wissen, woran Sie sind, hier die Größenordnung für Drucke aus PLA oder PETG:</p>
+  <div class="prices">
+    <article><h3>Kleinteil</h3><div class="from"><small>ab</small> 8&nbsp;€</div><p>Clips, Knöpfe, Abdeckkappen und Kleinteile bis etwa 20&nbsp;g.</p></article>
+    <article><h3>Halterung</h3><div class="from"><small>ab</small> 12&nbsp;€</div><p>Wandhalter, Kabelführungen und Einsätze mit etwa 50 bis 100&nbsp;g.</p></article>
+    <article><h3>Größeres Teil</h3><div class="from"><small>ab</small> 18&nbsp;€</div><p>Gehäuse, Organizer und Teile ab etwa 150&nbsp;g oder mit langer Druckzeit.</p></article>
+    <article><h3>Konstruktion</h3><div class="from">25&nbsp;€<small> / Std.</small></div><p>Nachkonstruieren nach Muster oder Skizze, wenn keine Datei vorhanden ist. Einfache Teile brauchen meist 30 bis 60 Minuten.</p></article>
+  </div>
+  <p class="note">Der Mindestauftragswert liegt bei 8&nbsp;€. Abholung in Diera-Zehren ist kostenlos, Versandkosten stehen im Angebot. Kleinserien und Sonderfarben auf Anfrage.</p>
 </div></section>
 
 <style>
