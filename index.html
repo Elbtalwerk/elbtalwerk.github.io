@@ -1,602 +1,226 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Elbtalwerk – Unabhängige Open-Source-Software, lokale Tools und OpenTTD-KIs von Kai Fischer." />
-  <meta name="author" content="Kai Fischer (Elbtalwerk)" />
-  <title>Elbtalwerk – Open-Source-Tools &amp; OpenTTD-KIs</title>
-  <style>
-    :root {
-      --bg: #0b1120;
-      --bg-elev: #111827;
-      --card: #131d31;
-      --card-hover: #18253f;
-      --border: #23324d;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.12);
-      --radius: 14px;
-      --maxw: 1080px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% -10%, rgba(56, 189, 248, 0.12), transparent 42%),
-        radial-gradient(circle at 85% 0%, rgba(245, 158, 11, 0.08), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 17, 32, 0.86);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      color: #f8fafc;
-      text-transform: uppercase;
-    }
-
-    .brand:hover {
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #0b1120;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.95rem;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
-    }
-
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 1.25rem;
-      font-size: 0.92rem;
-    }
-
-    nav a {
-      color: var(--muted);
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
-
-    nav a:hover {
-      color: #f8fafc;
-      text-decoration: none;
-    }
-
-    /* Hero */
-    .hero {
-      padding: 4.5rem 0 3.25rem;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 0.3rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.1rem, 5vw, 3.2rem);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: #f8fafc;
-      max-width: 18ch;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--muted);
-      max-width: 62ch;
-      margin-bottom: 1.8rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      padding: 0.68rem 1.15rem;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: #f8fafc;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:hover {
-      text-decoration: none;
-      background: var(--card-hover);
-      border-color: #3b5278;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #082032;
-      border-color: transparent;
-    }
-
-    .btn-primary:hover {
-      background: #7dd3fc;
-      color: #082032;
-      border-color: transparent;
-    }
-
-    /* Sections */
-    section {
-      padding: 2.5rem 0;
-    }
-
-    .section-head {
-      margin-bottom: 1.5rem;
-    }
-
-    .section-head h2 {
-      font-size: 1.55rem;
-      font-weight: 700;
-      color: #f8fafc;
-      letter-spacing: -0.015em;
-      margin-bottom: 0.35rem;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.96rem;
-    }
-
-    /* Project Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.2rem;
-      transition: border-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .card:hover {
-      border-color: #385078;
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.22rem 0.58rem;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-
-    .tag-blue {
-      color: #7dd3fc;
-      background: var(--accent-soft);
-      border-color: rgba(56, 189, 248, 0.25);
-    }
-
-    .tag-amber {
-      color: #fcd34d;
-      background: var(--amber-soft);
-      border-color: rgba(245, 158, 11, 0.28);
-    }
-
-    .tag-green {
-      color: #6ee7b7;
-      background: var(--green-soft);
-      border-color: rgba(52, 211, 153, 0.25);
-    }
-
-    .version {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .card h3 {
-      font-size: 1.22rem;
-      color: #f8fafc;
-      margin-bottom: 0.5rem;
-    }
-
-    .card p {
-      font-size: 0.93rem;
-      color: var(--muted);
-      margin-bottom: 0.9rem;
-    }
-
-    .features {
-      list-style: none;
-      display: grid;
-      gap: 0.35rem;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-    }
-
-    .features li::before {
-      content: "▸";
-      color: var(--accent);
-      margin-right: 0.45rem;
-    }
-
-    .card-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      padding-top: 0.9rem;
-      border-top: 1px solid var(--border);
-    }
-
-    .card-links .btn {
-      font-size: 0.84rem;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-    }
-
-    /* Principles */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .pillar {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-    }
-
-    .pillar h3 {
-      font-size: 1rem;
-      color: #f8fafc;
-      margin-bottom: 0.35rem;
-    }
-
-    .pillar p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Contact & Legal */
-    .contact-box {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.6rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.25rem;
-    }
-
-    .contact-box h2 {
-      font-size: 1.25rem;
-      color: #f8fafc;
-      margin-bottom: 0.3rem;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 55ch;
-    }
-
-    details {
-      margin-top: 1.25rem;
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.2rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: #cbd5e1;
-      user-select: none;
-    }
-
-    details p {
-      margin-top: 0.65rem;
-    }
-
-    footer {
-      margin-top: 2.5rem;
-      border-top: 1px solid var(--border);
-      padding: 1.75rem 0 2.5rem;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem;
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        padding: 3rem 0 2rem;
-      }
-      nav ul {
-        gap: 0.85rem;
-        font-size: 0.85rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELBTALWERK – Digital &amp; Mechanik aus dem Elbtal</title>
+<link rel="icon" href="assets/signet.svg" type="image/svg+xml">
+<meta name="description" content="ELBTALWERK – Digital &amp; Mechanik aus Diera-Zehren. Alles aus einer Hand: 3D-Druck für Ersatzteile, Halterungen, Prototypen und Einzelstücke, Schärfdienst sowie Lasergravur und UV-Druck.">
+<style>
+/* VOICE: bodenständige Werkstatt mit Stolz aufs Handwerk, kein Marketing-Gerede
+   IDEA: Werkstattschild über dem Elbtal
+   PICTURE: Elbtal-Szene in Schichten: Hänge, Fluss, Werkstatt und 3D-Drucker, der gerade druckt
+   COLOUR+TYPE: Elbe-Blau dominant, Stahl, Funken-Orange als Akzent; Barlow Condensed + Barlow
+   LAYOUT: Hero mit Szene, Leistungen, Ablauf, Schärfen und Grenzen, Kontakt, Fußzeile */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c131a);--ink:light-dark(#121a22,#e4ebf1);--mut:light-dark(#4f5c68,#9aa9b6);--pan:light-dark(#eef2f5,#141e28);--line:light-dark(#d3dbe2,#26323e);--elbe:#0f4a80;--blue:light-dark(#1c6db5,#5aa6ea);--spark:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:condensed;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,46px)}h3{font-size:24px}
+a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;background:var(--spark);color:#1a0d00;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:inherit;border:2px solid currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="canonical" href="https://elbtalwerk.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ELBTALWERK">
+<meta property="og:title" content="ELBTALWERK – Digital &amp; Mechanik aus dem Elbtal">
+<meta property="og:description" content="3D-Druck aus Diera-Zehren: Ersatzteile, Halterungen nach Maß, Prototypen und Einzelstücke. Dazu Schärfdienst sowie Lasergravur und UV-Druck.">
+<meta property="og:url" content="https://elbtalwerk.github.io/">
+<meta property="og:image" content="https://elbtalwerk.github.io/assets/og-bild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4a80">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "ELBTALWERK", "slogan": "Alles aus einer Hand.", "description": "Digital & Mechanik aus Diera-Zehren: 3D-Druck, Schärfdienst, Lasergravur und UV-Druck.", "url": "https://elbtalwerk.github.io/", "logo": "https://elbtalwerk.github.io/assets/signet.svg", "image": "https://elbtalwerk.github.io/assets/og-bild.png", "email": "elbtalwerk.kontakt@gmx.de", "founder": {"@type": "Person", "name": "Kai Fischer"}, "address": {"@type": "PostalAddress", "streetAddress": "Seeblick 7", "postalCode": "01665", "addressLocality": "Diera-Zehren", "addressRegion": "Sachsen", "addressCountry": "DE"}, "areaServed": ["Diera-Zehren", "Meißen", "Riesa", "Landkreis Meißen"], "knowsAbout": ["3D-Druck", "Ersatzteile", "Prototypen", "Messer schärfen", "Lasergravur", "UV-Druck"]}</script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">EW</span>
-        <span>Elbtalwerk</span>
-      </a>
-      <nav aria-label="Hauptnavigation">
-        <ul>
-          <li><a href="#projekte">Projekte</a></li>
-          <li><a href="#prinzipien">Prinzipien</a></li>
-          <li><a href="#kontakt">Kontakt</a></li>
-        </ul>
-      </nav>
+
+<style>
+.nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px max(5vw,16px);color:#fff}
+.nav .brand{display:flex;align-items:center;gap:12px;margin-right:auto;color:#fff;text-decoration:none;opacity:1;padding:0}
+.nav .brand img{width:40px;height:44px}
+.nav .brand b{display:block;font-family:"Arial Narrow",system-ui,sans-serif;font-stretch:condensed;font-size:24px;letter-spacing:.08em;line-height:1}
+.nav .brand small{display:block;font-size:12px;letter-spacing:.22em;opacity:.8;margin-top:3px}
+.eyebrow{display:inline-block;font-weight:600;letter-spacing:.04em;color:var(--spark);background:#00000026;border-radius:20px;padding:4px 14px;margin-bottom:14px}
+.nav a{color:#fff;text-decoration:none;font-weight:500;opacity:.9;padding:8px 0}
+.hero{position:relative;background:var(--elbe);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;padding-top:96px}
+.hero h1{font-size:clamp(42px,6.5vw,76px)}
+.hero p{font-size:19px;max-width:30em;opacity:.92}
+.scene{width:100%;height:auto;display:block}
+.head{animation:print 3s ease-in-out infinite alternate}
+@keyframes print{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:150px}.nav{gap:4px 14px}.nav .brand{flex-basis:100%;margin-bottom:6px}.nav a{font-size:15px;padding:6px 0}}
+</style>
+<header class="hero">
+  <nav class="nav"><a class="brand" href="index.html" aria-label="ELBTALWERK – Startseite"><img src="assets/signet-weiss.svg" alt=""><span><b>ELBTALWERK</b><small>DIGITAL &amp; MECHANIK</small></span></a><a href="#leistungen">3D-Druck</a><a href="#preise">Preise</a><a href="#ablauf">Ablauf</a><a href="#schaerfen">Schärfen</a><a href="#gravur">Gravur</a><a class="k" href="#kontakt">Kontakt</a></nav>
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div style="padding-bottom:48px">
+      <span class="eyebrow">Alles aus einer Hand.</span>
+      <h1>Aus der Idee wird ein Teil.</h1>
+      <p>ELBTALWERK aus Diera-Zehren, mit 3D-Druck als Schwerpunkt: Ersatzteile, die es nicht mehr zu kaufen gibt, Halterungen nach Maß, Prototypen und Einzelstücke – für Privatleute und Betriebe zwischen Meißen und Riesa.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="#kontakt">Anfrage stellen</a><a class="btn alt" href="#ablauf">So läuft's ab</a></div>
     </div>
-  </header>
+    <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="3D-Drucker mit Filamentrolle vor der Werkstatt am Elbtal">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f78b8"/><stop offset="1" stop-color="#9cc7e6"/></linearGradient>
+        <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1c6db5"/><stop offset=".5" stop-color="#7cc0f0"/><stop offset="1" stop-color="#1c6db5"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#sky)"/>
+      <circle cx="510" cy="90" r="38" fill="#ffe2a8" opacity=".9"/>
+      <path d="M0 210 C90 150 170 170 250 140 S420 120 500 150 S600 170 640 150 V420 H0z" fill="#3d6f5c"/>
+      <path d="M0 240 C110 200 200 230 300 200 S480 190 640 215 V420 H0z" fill="#2d5a48"/>
+      <path d="M0 300 C140 270 260 300 360 280 S540 262 640 280 V320 C520 305 420 330 320 318 S120 320 0 336z" fill="url(#riv)"/>
+      <path d="M40 300 h60M180 296 h50M420 286 h70" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+      <path d="M0 330 C160 318 300 330 640 312 V420 H0z" fill="#26323d"/>
+      <!-- Werkstatt -->
+      <g transform="translate(60 214)">
+        <path d="M0 70 L0 20 L70 -16 L140 20 L140 70z" fill="#c9d2da"/><path d="M-6 22 L70 -20 L146 22" fill="none" stroke="#6b7884" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="18" y="32" width="40" height="38" fill="#3a2a1a"/><rect x="82" y="30" width="40" height="22" fill="#ffd28a"/>
+        <rect x="100" y="-6" width="12" height="22" fill="#6b7884"/>
+      </g>
+      <!-- 3D-Drucker -->
+      <g transform="translate(330 196)">
+        <ellipse cx="100" cy="176" rx="130" ry="12" fill="#000" opacity=".25"/>
+        <rect x="0" y="0" width="200" height="170" rx="10" fill="#1d252d"/>
+        <rect x="14" y="14" width="172" height="128" rx="6" fill="#ffb066" opacity=".18"/>
+        <rect x="14" y="14" width="172" height="128" rx="6" fill="none" stroke="#5a6672" stroke-width="2"/>
+        <rect x="30" y="118" width="140" height="8" rx="2" fill="#59646f"/>
+        <path d="M78 118 v-26 q22 -14 44 0 v26z" fill="#ff7a1a"/>
+        <path d="M78 110 h44M78 102 h44M80 94 h40" stroke="#c65a0a" stroke-width="1.5"/>
+        <rect x="20" y="34" width="160" height="6" rx="3" fill="#8e9aa5"/>
+        <g class="head"><rect x="88" y="26" width="26" height="24" rx="3" fill="#c9d2da"/><path d="M97 50 h8 l-4 8z" fill="#e7edf2"/></g>
+        <rect x="14" y="148" width="60" height="12" rx="3" fill="#2b343d"/><circle cx="176" cy="154" r="5" fill="#4fe39a"/>
+        <circle cx="-26" cy="120" r="34" fill="#2b343d"/><circle cx="-26" cy="120" r="26" fill="#ff7a1a"/><circle cx="-26" cy="120" r="9" fill="#1d252d"/>
+        <path d="M-6 98 C20 70 40 40 60 32 L88 34" fill="none" stroke="#ff7a1a" stroke-width="2.5"/>
+      </g>
+    </svg>
+  </div></div>
+</header>
 
-  <main id="top" class="container">
-    <section class="hero">
-      <div class="eyebrow">Open Source · Lokal · Werbefrei</div>
-      <h1>Software aus dem Elbtalwerk.</h1>
-      <p>
-        Unabhängige Hobby- und Open-Source-Projekte von <strong>Kai Fischer</strong>:
-        praktische Werkzeuge ohne Cloud-Zwang und wirtschaftlich optimierte KI-Gegner für OpenTTD.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projekte">Projekte ansehen</a>
-        <a class="btn" href="https://github.com/Elbtalwerk" target="_blank" rel="noopener noreferrer">GitHub-Organisation</a>
-        <a class="btn" href="https://github.com/KaipirinhaReal" target="_blank" rel="noopener noreferrer">GitHub-Profil</a>
-      </div>
-    </section>
+<style>
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.svc article{background:var(--pan);border-radius:12px;padding:22px}
+.svc svg{width:44px;height:44px;margin-bottom:10px}
+.svc p{margin:0;color:var(--mut)}
+</style>
+<section class="band" id="leistungen"><div class="wrap">
+  <h2>Was wir drucken</h2>
+  <p style="max-width:42em">Gedruckt wird im FDM-Verfahren aus Kunststoffen wie PLA und PETG – robust, maßhaltig und bezahlbar ab einem Stück. Sie bringen ein Muster, eine Skizze mit Maßen oder eine fertige Datei mit, wir kümmern uns um den Rest.</p>
+  <div class="svc">
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="none" stroke="var(--blue)" stroke-width="5" stroke-dasharray="6 4"/><circle cx="22" cy="22" r="5" fill="var(--spark)"/></svg><h3>Ersatzteile</h3><p>Abgebrochene Clips, Knöpfe, Abdeckungen und Halter, die es nicht mehr zu kaufen gibt – nachkonstruiert nach Muster.</p></article>
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 8 h8 v20 h20 v8 h-28z" fill="var(--blue)"/><circle cx="30" cy="16" r="5" fill="var(--spark)"/></svg><h3>Halterungen nach Maß</h3><p>Wandhalter, Kabelführungen, Werkzeughalter und Einsätze für Schubladen, Koffer und Regale.</p></article>
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6 L38 15 V31 L22 40 L6 31 V15z" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linejoin="round"/><path d="M22 22 L38 15M22 22 V40M22 22 L6 15" stroke="var(--spark)" stroke-width="3"/></svg><h3>Prototypen</h3><p>Gehäuse, Funktionsmuster und Passproben, bevor teure Serienwerkzeuge bezahlt werden.</p></article>
+    <article><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="16" width="28" height="20" rx="3" fill="var(--blue)"/><path d="M14 16 v-4 a8 8 0 0 1 16 0 v4" fill="none" stroke="var(--spark)" stroke-width="4"/></svg><h3>Einzelstücke & Kleinserien</h3><p>Organizer, Schilder, Modellbau und kleine Serien für Vereine und Betriebe.</p></article>
+  </div>
+</div></section>
 
-    <section id="projekte">
-      <div class="section-head">
-        <h2>Projekte</h2>
-        <p>Alle Anwendungen sind kostenlos, quelloffen und frei nutzbar.</p>
-      </div>
+<style>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.prices article{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column}
+.prices h3{margin-bottom:6px}
+.prices .from{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-stretch:condensed;font-weight:700;font-size:40px;line-height:1;color:var(--blue);margin:6px 0 10px}
+.prices .from small{font-size:20px;font-weight:600;color:var(--mut)}
+.prices p{margin:0;color:var(--mut)}
+.note{color:var(--mut);font-size:15px;margin:20px 0 0;max-width:52em}
+.ship{width:100%;max-width:760px;border-collapse:collapse;margin-top:8px}
+.ship th,.ship td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ship th{font-size:14px;color:var(--mut);font-weight:600}
+.ship td:last-child,.ship th:last-child{text-align:right;white-space:nowrap;font-weight:600}
+@media(max-width:560px){.ship th:nth-child(2),.ship td:nth-child(2){display:none}}
+</style>
+<section class="band" id="preise"><div class="wrap">
+  <h2>Was es kostet</h2>
+  <p style="max-width:42em">Jeder Auftrag bekommt vorab einen Festpreis. Damit Sie wissen, woran Sie sind, hier die Größenordnung für Drucke aus PLA oder PETG:</p>
+  <div class="prices">
+    <article><h3>Kleinteil</h3><div class="from"><small>ab</small> 8&nbsp;€</div><p>Clips, Knöpfe, Abdeckkappen und Kleinteile bis etwa 20&nbsp;g.</p></article>
+    <article><h3>Halterung</h3><div class="from"><small>ab</small> 12&nbsp;€</div><p>Wandhalter, Kabelführungen und Einsätze mit etwa 50 bis 100&nbsp;g.</p></article>
+    <article><h3>Größeres Teil</h3><div class="from"><small>ab</small> 18&nbsp;€</div><p>Gehäuse, Organizer und Teile ab etwa 150&nbsp;g oder mit langer Druckzeit.</p></article>
+    <article><h3>Konstruktion</h3><div class="from">25&nbsp;€<small> / Std.</small></div><p>Nachkonstruieren nach Muster oder Skizze, wenn keine Datei vorhanden ist. Einfache Teile brauchen meist 30 bis 60 Minuten.</p></article>
+  </div>
+  <h3 style="margin-top:36px">Versand</h3>
+  <table class="ship">
+    <thead><tr><th scope="col">Versandart</th><th scope="col">Passt für</th><th scope="col">Pauschale</th></tr></thead>
+    <tbody>
+      <tr><td>Abholung</td><td>in Diera-Zehren nach Absprache</td><td>kostenlos</td></tr>
+      <tr><td>DHL Päckchen S</td><td>Kleinteile, bis 1&nbsp;kg</td><td>5&nbsp;€</td></tr>
+      <tr><td>DHL Päckchen M</td><td>Halterungen und mehrere Teile, bis 1&nbsp;kg</td><td>6&nbsp;€</td></tr>
+      <tr><td>DHL Paket bis 2&nbsp;kg</td><td>größere Teile und Bestellungen ab 25&nbsp;€ Warenwert</td><td>7&nbsp;€</td></tr>
+      <tr><td>DHL Paket bis 5&nbsp;kg</td><td>große oder viele Teile</td><td>9&nbsp;€</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Versand innerhalb Deutschlands, Pauschalen inklusive Verpackung, alle Sendungen mit Sendungsverfolgung. Der Mindestauftragswert liegt bei 8&nbsp;€. Kleinserien und Sonderfarben auf Anfrage.</p>
+</div></section>
 
-      <div class="grid-3">
-        <!-- Frost-Manager -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag tag-blue">Desktop &amp; Browser</span>
-              <span class="version">v1.0.0 · MIT</span>
-            </div>
-            <h3>Frost-Manager</h3>
-            <p>
-              Lokale Gefriertruhen- und Vorratsverwaltung für Windows und den Browser –
-              komplett ohne Cloud, Konto oder Abo.
-            </p>
-            <ul class="features">
-              <li>Mehrere Gefrierorte, Fächer &amp; Kategorien</li>
-              <li>Automatische MHD-Schätzung per Wissensdatenbank</li>
-              <li>DIN-A4-Magnetwand-Listen zum Ausdrucken</li>
-              <li>JSON-Backup &amp; Excel-/CSV-Export</li>
-            </ul>
-          </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://github.com/KaipirinhaReal/Frost-Manager/releases" target="_blank" rel="noopener noreferrer">Download (.exe)</a>
-            <a class="btn" href="https://github.com/KaipirinhaReal/Frost-Manager" target="_blank" rel="noopener noreferrer">Quellcode</a>
-          </div>
-        </article>
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px;counter-reset:s}
+.steps li{list-style:none;border-top:4px solid var(--spark);padding-top:14px}
+.steps li::before{counter-increment:s;content:counter(s);font-family:"Arial Narrow",system-ui,sans-serif;font-stretch:condensed;font-size:44px;font-weight:700;color:var(--blue);display:block;line-height:1}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ablauf" style="background:var(--pan)"><div class="wrap">
+  <h2>So läuft's ab</h2>
+  <ol class="steps" style="padding:0;margin-bottom:0">
+    <li><h3>Anfragen</h3>Foto mit Maßen, Skizze oder fertige Datei (STL, STEP, 3MF) per E-Mail schicken – oder das kaputte Teil einfach vorbeibringen.</li>
+    <li><h3>Angebot</h3>Sie bekommen einen Festpreis vorab. Muss ein Teil erst konstruiert werden, steht der Aufwand dafür separat drin.</li>
+    <li><h3>Drucken</h3>Nach Ihrer Freigabe wird gedruckt, nachbearbeitet und geprüft. Abholung in Diera-Zehren oder Versand.</li>
+  </ol>
+</div></section>
 
-        <!-- OmniYield -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag tag-amber">OpenTTD AI</span>
-              <span class="version">v15 · MIT</span>
-            </div>
-            <h3>OmniYield</h3>
-            <p>
-              Streng renditeorientierte Multi-Modal-KI für OpenTTD (OmniYield AG / Dr. Marge),
-              entwickelt für starke Konkurrenz gegen Spieler und Community-KIs.
-            </p>
-            <ul class="features">
-              <li>Zweigleis-PBS-Bahnstrecken, IC-Express &amp; Güterzüge</li>
-              <li>Automatische Gleis-Umrüstung bis Maglev</li>
-              <li>Flughafen-Hubs, Auto-Upgrades &amp; Bus-Zubringer</li>
-              <li>Kontrolliertes Terraforming &amp; Subventionsjagd</li>
-            </ul>
-          </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://bananas.openttd.org/package/ai/4f4d4e59" target="_blank" rel="noopener noreferrer">BaNaNaS-Paket</a>
-          </div>
-        </article>
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:8px}
+.two article{border:1px solid var(--line);border-radius:12px;padding:24px}
+.tag{display:inline-block;font-size:14px;font-weight:600;background:var(--spark);color:#1a0d00;border-radius:20px;padding:2px 12px;margin-bottom:10px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap two">
+  <article id="schaerfen">
+    <span class="tag">Auf Anfrage</span>
+    <h2>Schärfen</h2>
+    <p>Küchenmesser, Scheren und Handwerkzeug schärfen wir in kleinen Mengen – von Hand und am Nassschleifer. Einfach anfragen, was und wie viele Stück.</p>
+  </article>
+  <article id="gravur">
+    <span class="tag">In Vorbereitung</span>
+    <h2>Gravur &amp; UV-Druck</h2>
+    <p>Lasergravur und farbiger UV-Druck auf Holz, Metall, Stein, Glas und Kunststoff – für Werbeartikel mit Logo, Schilder und persönliche Geschenke. Das Angebot wird gerade aufgebaut; Anfragen nehmen wir gern schon entgegen.</p>
+  </article>
+  <article>
+    <span class="tag">Klare Linie</span>
+    <h2>Was wir nicht drucken</h2>
+    <p>Keine Waffen oder Waffenteile, keine Kopien geschützter Marken, Figuren oder Designs und keine Teile, an denen Sicherheit hängt – etwa für Bremsen, Gas, Lebensmittelkontakt oder Kindersitze. Im Zweifel fragen wir nach.</p>
+  </article>
+</div></section>
 
-        <!-- KaipirinhaRailways -->
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <span class="tag tag-green">OpenTTD AI</span>
-              <span class="version">v25 · GPL v2</span>
-            </div>
-            <h3>KaipirinhaRailways</h3>
-            <p>
-              Selbstoptimierende OpenTTD-KI für Schiene, Straße, Luft und Wasser.
-              Basiert auf SuperSimpleAI &amp; SimpleAI mit Strategie- und Lernmodulen.
-            </p>
-            <ul class="features">
-              <li>Bandit-Lernspeicher für Fracht &amp; Distanz</li>
-              <li>Überholgleis-Schienen, Fähren &amp; Frachtschiffe</li>
-              <li>Kredithebel, Stadtkampagnen &amp; Übernahmen</li>
-              <li>Endspielmodus &amp; Stagnations-Erkennung</li>
-            </ul>
-          </div>
-          <div class="card-links">
-            <a class="btn btn-primary" href="https://bananas.openttd.org/package/ai/4b505257" target="_blank" rel="noopener noreferrer">BaNaNaS-Paket</a>
-            <a class="btn" href="https://github.com/KaipirinhaReal/KaipirinhaRailways" target="_blank" rel="noopener noreferrer">Quellcode</a>
-          </div>
-        </article>
-      </div>
-    </section>
+<style>
+.contact{background:var(--elbe);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact .card{background:#ffffff14;border:1px solid #ffffff33;border-radius:12px;padding:22px}
+.contact a{color:#fff}.mail{font-size:clamp(20px,3vw,26px);font-weight:600;overflow-wrap:anywhere}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="kontakt"><div class="wrap">
+  <div>
+    <h2>Was soll gedruckt werden?</h2>
+    <p>Schreiben Sie kurz, was Sie brauchen, wie viele Stück und bis wann – am besten mit Foto und Maßen oder Datei im Anhang. Sie bekommen ein Angebot, bevor wir loslegen.</p>
+  </div>
+  <div class="card">
+    <div style="opacity:.8">E-Mail</div>
+    <div class="mail"><a href="mailto:elbtalwerk.kontakt@gmx.de?subject=Anfrage%203D-Druck">elbtalwerk.kontakt@gmx.de</a></div>
+    <div style="opacity:.8;margin-top:14px">Standort</div>
+    <div>Diera-Zehren, Landkreis Meißen</div>
+  </div>
+</div></section>
 
-    <section id="prinzipien">
-      <div class="section-head">
-        <h2>Prinzipien</h2>
-        <p>Kleine Werkzeuge, die genau das tun, was sie sollen.</p>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar">
-          <h3>Lokal statt Cloud</h3>
-          <p>Keine Zwangsregistrierung, keine laufenden Kosten und volle Kontrolle über die eigenen Daten.</p>
-        </div>
-        <div class="pillar">
-          <h3>Offen &amp; nachvollziehbar</h3>
-          <p>Quelloffene Lizenzen (MIT / GPL v2) machen den Code prüfbar, teilbar und dauerhaft nutzbar.</p>
-        </div>
-        <div class="pillar">
-          <h3>Ohne Tracking</h3>
-          <p>Diese Seite lädt keine externen Schriften, keine Werbenetzwerke und setzt keinerlei Cookies.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="kontakt">
-      <div class="contact-box">
-        <div>
-          <h2>Feedback, Ideen oder Bugreports?</h2>
-          <p>
-            Rückmeldungen, Verbesserungsvorschläge und Fehlerberichte zu allen Projekten sind jederzeit willkommen.
-          </p>
-        </div>
-        <a class="btn btn-primary" href="mailto:elbtalwerk.kontakt@gmx.de">elbtalwerk.kontakt@gmx.de</a>
-      </div>
-
-      <details>
-        <summary>Hinweise zu Datenschutz &amp; Projektangaben</summary>
-        <p>
-          <strong>Verantwortlich für diese nicht-kommerzielle Projektseite:</strong><br />
-          Kai Fischer (Elbtalwerk) · Kontakt: <a href="mailto:elbtalwerk.kontakt@gmx.de">elbtalwerk.kontakt@gmx.de</a>
-          <!-- Optional: Falls du eine vollständige Anschrift nach § 5 DDG angeben möchtest, hier ergänzen. -->
-        </p>
-        <p>
-          <strong>Datenschutz &amp; Hosting:</strong> Diese statische Website wird über <em>GitHub Pages</em>
-          (GitHub, Inc., USA) bereitgestellt. Beim Aufruf können durch den Hostinganbieter technisch notwendige
-          Server-Logdaten (z. B. IP-Adresse und Zeitpunkt des Abrufs) verarbeitet werden. Diese Seite selbst
-          verwendet keine Cookies, kein Tracking, keine Analyse-Tools und lädt keine externen Schriften oder Skripte.
-        </p>
-      </details>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Elbtalwerk · Kai Fischer</span>
-      <span>Statisch gehostet auf GitHub Pages · Kein Tracking, keine Cookies</span>
-    </div>
-  </footer>
+<footer class="band" style="padding-block:28px"><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;color:var(--mut);font-size:15px">
+  <span>© <span id="y">2026</span> ELBTALWERK</span>
+  <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+</div></footer>
+<script>{const y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear()}</script>
 </body>
 </html>
