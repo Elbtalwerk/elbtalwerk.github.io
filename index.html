@@ -129,6 +129,11 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
 .prices .from small{font-size:20px;font-weight:600;color:var(--mut)}
 .prices p{margin:0;color:var(--mut)}
 .note{color:var(--mut);font-size:15px;margin:20px 0 0;max-width:52em}
+.ship{width:100%;max-width:760px;border-collapse:collapse;margin-top:8px}
+.ship th,.ship td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ship th{font-size:14px;color:var(--mut);font-weight:600}
+.ship td:last-child,.ship th:last-child{text-align:right;white-space:nowrap;font-weight:600}
+@media(max-width:560px){.ship th:nth-child(2),.ship td:nth-child(2){display:none}}
 </style>
 <section class="band" id="preise"><div class="wrap">
   <h2>Was es kostet</h2>
@@ -139,7 +144,18 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
     <article><h3>Größeres Teil</h3><div class="from"><small>ab</small> 18&nbsp;€</div><p>Gehäuse, Organizer und Teile ab etwa 150&nbsp;g oder mit langer Druckzeit.</p></article>
     <article><h3>Konstruktion</h3><div class="from">25&nbsp;€<small> / Std.</small></div><p>Nachkonstruieren nach Muster oder Skizze, wenn keine Datei vorhanden ist. Einfache Teile brauchen meist 30 bis 60 Minuten.</p></article>
   </div>
-  <p class="note">Der Mindestauftragswert liegt bei 8&nbsp;€. Abholung in Diera-Zehren ist kostenlos, Versandkosten stehen im Angebot. Kleinserien und Sonderfarben auf Anfrage.</p>
+  <h3 style="margin-top:36px">Versand</h3>
+  <table class="ship">
+    <thead><tr><th scope="col">Versandart</th><th scope="col">Passt für</th><th scope="col">Pauschale</th></tr></thead>
+    <tbody>
+      <tr><td>Abholung</td><td>in Diera-Zehren nach Absprache</td><td>kostenlos</td></tr>
+      <tr><td>DHL Päckchen S</td><td>Kleinteile, bis 1&nbsp;kg</td><td>5&nbsp;€</td></tr>
+      <tr><td>DHL Päckchen M</td><td>Halterungen und mehrere Teile, bis 1&nbsp;kg</td><td>6&nbsp;€</td></tr>
+      <tr><td>DHL Paket bis 2&nbsp;kg</td><td>größere Teile und Bestellungen ab 25&nbsp;€ Warenwert</td><td>7&nbsp;€</td></tr>
+      <tr><td>DHL Paket bis 5&nbsp;kg</td><td>große oder viele Teile</td><td>9&nbsp;€</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Versand innerhalb Deutschlands, Pauschalen inklusive Verpackung, alle Sendungen mit Sendungsverfolgung. Der Mindestauftragswert liegt bei 8&nbsp;€. Kleinserien und Sonderfarben auf Anfrage.</p>
 </div></section>
 
 <style>
