@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schärfdienst: Preise und Rechner – Werkstatt ELBTALWERK</title>
+<title>Schärfdienst: Preise – Werkstatt ELBTALWERK</title>
 <link rel="icon" href="assets/signet.svg" type="image/svg+xml">
-<meta name="description" content="Schärfdienst von ELBTALWERK in Diera-Zehren: Messer, Scheren, Äxte und Stechbeitel schärfen. Preise pro Stück und Rechner für Ihren Auftrag, Abholung oder Rückversand.">
+<meta name="description" content="Schärfdienst von ELBTALWERK in Diera-Zehren: Messer, Scheren, Äxte und Stechbeitel schärfen. Richtpreise pro Stück, Abholung oder Rückversand.">
 <link rel="canonical" href="https://elbtalwerk.github.io/schaerfen.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="ELBTALWERK">
-<meta property="og:title" content="Schärfdienst: Preise und Rechner – ELBTALWERK">
-<meta property="og:description" content="Messer, Scheren und Handwerkzeug schärfen lassen in Diera-Zehren. Preise pro Stück und Rechner.">
+<meta property="og:title" content="Schärfdienst: Preise – ELBTALWERK">
+<meta property="og:description" content="Messer, Scheren und Handwerkzeug schärfen lassen in Diera-Zehren. Richtpreise pro Stück.">
 <meta property="og:url" content="https://elbtalwerk.github.io/schaerfen.html">
 <meta property="og:image" content="https://elbtalwerk.github.io/assets/og-bild.png">
 <meta name="theme-color" content="#3a2f27">
@@ -34,60 +34,67 @@ a{color:var(--blue)}a:focus-visible,button:focus-visible,select:focus-visible{ou
 .hero p{font-size:19px;max-width:36em;opacity:.92;margin:0}
 .tag{display:inline-block;font-size:14px;font-weight:600;background:var(--spark);color:#1a0d00;border-radius:20px;padding:2px 12px;margin-bottom:10px}
 .tag.alt{background:var(--pan);color:var(--mut)}
-/* Rechner */
-.calc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+/* Preisliste */
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px 36px}
 .grp{margin:0 0 26px}
 .grp h3{margin-bottom:6px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .row .n small{display:block;color:var(--mut);font-size:14px;line-height:1.35}
-.row .p{font-weight:600;white-space:nowrap;text-align:right;min-width:64px}
-.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.qty button{width:40px;height:40px;border:0;background:var(--pan);color:var(--ink);font-size:20px;cursor:pointer}
-.qty output{width:38px;text-align:center;font-weight:600}
-.row.soon{opacity:.6}.row.soon .qty{visibility:hidden}
-.sum{position:sticky;top:16px;background:var(--pan);border-radius:12px;padding:22px}
-.sum select{width:100%;min-height:44px;font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;margin:4px 0 16px}
-.sum ul{list-style:none;margin:0 0 12px;padding:0;font-size:15px}
-.sum li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
-.sum .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--line);padding-top:10px;margin-top:6px}
-.sum .tot b{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:40px;color:var(--blue);line-height:1}
-.sum .hint{color:var(--mut);font-size:14px;margin:8px 0 14px}
+.row .p{font-weight:600;white-space:nowrap;text-align:right}
+.row .p small{font-weight:500;color:var(--mut)}
+.row.soon{opacity:.6}
 .note{color:var(--mut);font-size:15px;max-width:52em}
-.bar{display:none}
-@media(max-width:820px){.calc{grid-template-columns:1fr}.sum{position:static;scroll-margin-top:12px}.bar{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--elbe);color:#fff;font-weight:600}.bar a{color:#1a0d00;background:var(--spark);border-radius:8px;padding:8px 14px;text-decoration:none}.bar[hidden]{display:none}body{padding-bottom:64px}}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;color:var(--mut);font-size:15px}
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <nav class="nav"><a class="brand" href="index.html" aria-label="ELBTALWERK – Startseite"><img src="assets/signet-weiss.svg" alt=""><span><b>ELBTALWERK</b><small>DRUCK, GRAVUR &amp; SCHLIFF</small></span></a><a href="index.html">Startseite</a><a href="#rechner">Rechner</a><a href="#ablauf">Ablauf</a><a href="index.html#kontakt">Kontakt</a></nav>
+  <nav class="nav"><a class="brand" href="index.html" aria-label="ELBTALWERK – Startseite"><img src="assets/signet-weiss.svg" alt=""><span><b>ELBTALWERK</b><small>DRUCK, GRAVUR &amp; SCHLIFF</small></span></a><a href="index.html">Startseite</a><a href="#preise">Preise</a><a href="#ablauf">Ablauf</a><a href="index.html#kontakt">Kontakt</a></nav>
   <div class="band" style="padding-top:12px"><div class="wrap">
     <span class="tag">Schärfdienst</span>
     <h1>Wieder scharf.</h1>
-    <p>Küchenmesser, Scheren, Äxte und Stechbeitel schärfen wir von Hand und am Nassschleifer – schonend, ohne Hitze, mit sauberem Abzug. Wählen Sie unten aus, was Sie mitbringen, und Sie sehen sofort, was es kostet.</p>
+    <p>Küchenmesser, Scheren, Äxte und Stechbeitel schärfen wir von Hand und am Nassschleifer – schonend, ohne Hitze, mit sauberem Abzug. Unten finden Sie unsere Richtpreise pro Stück.</p>
   </div></div>
 </header>
 
-<section class="band" id="rechner"><div class="wrap">
-  <h2>Preise und Rechner</h2>
-  <div class="calc">
-    <div id="list"></div>
-    <aside class="sum" id="auftrag" aria-live="polite">
-      <h3>Ihr Auftrag</h3>
-      <ul id="lines"><li>Noch nichts ausgewählt.</li></ul>
-      <label for="ship"><b>Übergabe</b></label>
-      <select id="ship">
-        <option value="0">Bringen und abholen (kostenlos)</option>
-        <option value="7">Rückversand bis 2 kg (7 €)</option>
-        <option value="9">Rückversand bis 5 kg (9 €)</option>
-      </select>
-      <div class="tot"><span>Gesamt</span><b id="total">0&nbsp;€</b></div>
-      <p class="hint" id="min"></p>
-      <a class="btn" id="send" href="mailto:elbtalwerk.kontakt@gmx.de?subject=Sch%C3%A4rfauftrag">Auftrag per E-Mail anfragen</a>
-    </aside>
+<section class="band" id="preise"><div class="wrap">
+  <h2>Preise</h2>
+  <div class="plist">
+    <div class="grp">
+      <h3>Messer</h3>
+      <div class="row"><div class="n">Tafel- und Steakmesser<small>glatt</small></div><div class="p"><small>ab</small> 3,50&nbsp;€</div></div>
+      <div class="row"><div class="n">Schäl- und Officemesser<small>Klinge bis 12 cm</small></div><div class="p"><small>ab</small> 4&nbsp;€</div></div>
+      <div class="row"><div class="n">Küchenmesser<small>Klinge 12 bis 20 cm</small></div><div class="p"><small>ab</small> 6&nbsp;€</div></div>
+      <div class="row"><div class="n">Küchenmesser, groß<small>Klinge über 20 cm</small></div><div class="p"><small>ab</small> 8&nbsp;€</div></div>
+      <div class="row"><div class="n">Japanisches Messer<small>Handschliff auf Wassersteinen</small></div><div class="p"><small>ab</small> 15&nbsp;€</div></div>
+      <div class="row"><div class="n">Outdoor- und Jagdmesser<small>feststehend</small></div><div class="p"><small>ab</small> 8&nbsp;€</div></div>
+      <div class="row"><div class="n">Taschenmesser<small>je Klinge</small></div><div class="p"><small>ab</small> 5&nbsp;€</div></div>
+    </div>
+    <div class="grp">
+      <h3>Scheren</h3>
+      <div class="row"><div class="n">Haushalts- und Papierschere</div><div class="p"><small>ab</small> 7&nbsp;€</div></div>
+      <div class="row"><div class="n">Stoff- und Schneiderschere</div><div class="p"><small>ab</small> 10&nbsp;€</div></div>
+      <div class="row"><div class="n">Garten- und Rosenschere<small>handbetrieben</small></div><div class="p"><small>ab</small> 8&nbsp;€</div></div>
+      <div class="row"><div class="n">Astschere<small>handbetrieben</small></div><div class="p"><small>ab</small> 10&nbsp;€</div></div>
+      <div class="row"><div class="n">Handheckenschere</div><div class="p"><small>ab</small> 12&nbsp;€</div></div>
+    </div>
+    <div class="grp">
+      <h3>Werkzeug</h3>
+      <div class="row"><div class="n">Axt und Beil</div><div class="p"><small>ab</small> 10&nbsp;€</div></div>
+      <div class="row"><div class="n">Stechbeitel und Hobeleisen</div><div class="p"><small>ab</small> 6&nbsp;€</div></div>
+    </div>
+    <div class="grp">
+      <h3>In Vorbereitung <span class="tag alt">bald</span></h3>
+      <div class="row soon"><div class="n">Brotmesser und Wellenschliff</div><div class="p">10&nbsp;€</div></div>
+      <div class="row soon"><div class="n">Sägekette<small>bis 40 cm Schwert</small></div><div class="p">8&nbsp;€</div></div>
+      <div class="row soon"><div class="n">Rasenmähermesser<small>mit Auswuchten</small></div><div class="p">10&nbsp;€</div></div>
+      <div class="row soon"><div class="n">Elektro-Heckenschere<small>Messerbalken</small></div><div class="p">20&nbsp;€</div></div>
+    </div>
   </div>
-  <p class="note">Alle Preise sind Endpreise pro Stück. Der Rechner zeigt den regulären Preis; stark beschädigte Klingen (Ausbrüche, abgebrochene Spitze) prüfen wir vorher und nennen Ihnen den Aufpreis, bevor wir anfangen. Mindestauftragswert 8&nbsp;€.</p>
+  <p><b>Übergabe:</b> Bringen und abholen kostenlos, Rückversand bis 2&nbsp;kg 7&nbsp;€, bis 5&nbsp;kg 9&nbsp;€.</p>
+  <a class="btn" href="mailto:elbtalwerk.kontakt@gmx.de?subject=Sch%C3%A4rfauftrag&amp;body=Hallo%20ELBTALWERK%2C%0A%0Aich%20m%C3%B6chte%20folgendes%20sch%C3%A4rfen%20lassen%3A%0A%0A%0A%C3%9Cbergabe%20%28bringen%20und%20abholen%20/%20R%C3%BCckversand%29%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">Auftrag per E-Mail anfragen</a>
+  <p class="note">Alle Preise sind Richtwerte pro Stück, der Endpreis richtet sich nach Zustand und Angebot. Stark beschädigte Klingen (Ausbrüche, abgebrochene Spitze) prüfen wir vorher und nennen Ihnen den Aufpreis, bevor wir anfangen. Mindestauftragswert 8&nbsp;€. Gemäß §&nbsp;19 UStG wird keine Umsatzsteuer berechnet.</p>
 </div></section>
 
 <section class="band" id="ablauf" style="background:var(--pan)"><div class="wrap">
@@ -95,8 +102,6 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
   <p style="max-width:44em"><b>Vor Ort:</b> Kurz per E-Mail einen Termin ausmachen, Messer in Zeitungspapier oder einer Messerschutzhülle bringen, nach etwa einer Woche abholen.<br>
   <b>Per Post:</b> Bitte vorher kurz schreiben. Klingen einzeln in Karton einschlagen und gut gepolstert schicken, das Porto für den Hinweg zahlen Sie. Zurück kommt alles versichert per DHL Paket mit Sendungsverfolgung.</p>
 </div></section>
-
-<div class="bar" id="bar" hidden><span>Gesamt: <span id="bartot"></span></span><a href="#auftrag">Zum Auftrag</a></div>
 
 <footer class="band" style="padding-block:28px"><div class="wrap">
   <span>© <span id="y">2026</span> Werkstatt ELBTALWERK – Druck, Gravur &amp; Schliff</span>
@@ -106,68 +111,6 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 <script src="assets/social.js" defer></script>
 
 <script>
-// Preisliste: hier ändern, Rechner und Tabelle passen sich an.
-const PREISE=[
- {g:"Messer",items:[
-  ["Tafel- und Steakmesser","glatt",3.5],
-  ["Schäl- und Officemesser","Klinge bis 12 cm",4],
-  ["Küchenmesser","Klinge 12 bis 20 cm",6],
-  ["Küchenmesser, groß","Klinge über 20 cm",8],
-  ["Japanisches Messer","Handschliff auf Wassersteinen",15],
-  ["Outdoor- und Jagdmesser","feststehend",8],
-  ["Taschenmesser","je Klinge",5]]},
- {g:"Scheren",items:[
-  ["Haushalts- und Papierschere","",7],
-  ["Stoff- und Schneiderschere","",10],
-  ["Garten- und Rosenschere","handbetrieben",8],
-  ["Astschere","handbetrieben",10],
-  ["Handheckenschere","",12]]},
- {g:"Werkzeug",items:[
-  ["Axt und Beil","",10],
-  ["Stechbeitel und Hobeleisen","",6]]},
- {g:"In Vorbereitung",soon:true,items:[
-  ["Brotmesser und Wellenschliff","",10],
-  ["Sägekette","bis 40 cm Schwert",8],
-  ["Rasenmähermesser","mit Auswuchten",10],
-  ["Elektro-Heckenschere","Messerbalken",20]]}
-];
-const MIN=8;
-const eur=v=>v.toLocaleString("de-DE",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2})+" €";
-const q={};const list=document.getElementById("list");
-PREISE.forEach((grp,gi)=>{
-  const d=document.createElement("div");d.className="grp";
-  d.innerHTML="<h3>"+grp.g+(grp.soon?' <span class="tag alt">bald</span>':"")+"</h3>";
-  grp.items.forEach(([n,s,p],ii)=>{
-    const id=gi+"-"+ii;q[id]=0;
-    const r=document.createElement("div");r.className="row"+(grp.soon?" soon":"");
-    r.innerHTML='<div class="n">'+n+(s?"<small>"+s+"</small>":"")+'</div><div class="p">'+eur(p)+'</div>'+
-      '<div class="qty"><button type="button" aria-label="'+n+' weniger">−</button><output aria-label="Anzahl '+n+'">0</output><button type="button" aria-label="'+n+' mehr">+</button></div>';
-    if(!grp.soon){
-      const [m,o,pl]=r.querySelectorAll(".qty > *");
-      m.onclick=()=>{q[id]=Math.max(0,q[id]-1);o.textContent=q[id];upd()};
-      pl.onclick=()=>{q[id]=Math.min(99,q[id]+1);o.textContent=q[id];upd()};
-    }
-    d.appendChild(r);
-  });
-  list.appendChild(d);
-});
-const ship=document.getElementById("ship");ship.onchange=upd;
-function upd(){
-  let sum=0,lines=[],txt=[];
-  PREISE.forEach((grp,gi)=>grp.items.forEach(([n,s,p],ii)=>{
-    const k=q[gi+"-"+ii];if(!k)return;
-    sum+=k*p;lines.push("<li><span>"+k+"× "+n+(s?" ("+s+")":"")+"</span><span>"+eur(k*p)+"</span></li>");
-    txt.push(k+"x "+n+(s?" ("+s+")":"")+": "+eur(k*p));
-  }));
-  const s=+ship.value,work=Math.max(sum,sum?MIN:0),tot=work+(sum?s:0);
-  document.getElementById("lines").innerHTML=lines.length?lines.join("")+(sum<MIN?"<li><span>Aufrundung Mindestauftrag</span><span>"+eur(MIN-sum)+"</span></li>":"")+(s?"<li><span>Rückversand</span><span>"+eur(s)+"</span></li>":""):"<li>Noch nichts ausgewählt.</li>";
-  document.getElementById("total").textContent=eur(tot);
-  document.getElementById("bar").hidden=!sum;document.getElementById("bartot").textContent=eur(tot);
-  document.getElementById("min").textContent=sum&&sum<MIN?"Mindestauftragswert "+eur(MIN)+".":"";
-  const body="Hallo ELBTALWERK,\n\nich möchte folgendes schärfen lassen:\n"+(txt.join("\n")||"(bitte ergänzen)")+"\n\nÜbergabe: "+ship.options[ship.selectedIndex].text+"\nGesamt laut Rechner: "+eur(tot)+"\n\nViele Grüße\n";
-  document.getElementById("send").href="mailto:elbtalwerk.kontakt@gmx.de?subject="+encodeURIComponent("Schärfauftrag")+"&body="+encodeURIComponent(body);
-}
-upd();
 {const y=document.getElementById('y');if(y)y.textContent=new Date().getFullYear()}
 </script>
 </body>

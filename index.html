@@ -182,82 +182,31 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
 </style>
 <section class="band" id="preise"><div class="wrap">
   <h2>Was es kostet</h2>
-  <p style="max-width:42em">Jeder Auftrag bekommt vorab einen Festpreis. Damit Sie wissen, woran Sie sind, hier die Größenordnung für Drucke aus PLA oder PETG. Designstücke und Geschenke kalkulieren wir nach Entwurf, ebenfalls mit Festpreis vorab:</p>
+  <p style="max-width:42em">Damit Sie wissen, woran Sie sind, hier unsere Richtwerte für Drucke aus PLA oder PETG. Den verbindlichen Endpreis nennen wir Ihnen im Angebot, bevor gedruckt wird. Designstücke und Geschenke kalkulieren wir nach Entwurf:</p>
   <div class="prices">
     <article><h3>Kleinteil</h3><div class="from"><small>ab</small> 8&nbsp;€</div><p>Clips, Knöpfe, Abdeckkappen und Kleinteile bis etwa 20&nbsp;g.</p></article>
     <article><h3>Halterung</h3><div class="from"><small>ab</small> 12&nbsp;€</div><p>Wandhalter, Kabelführungen und Einsätze mit etwa 50 bis 100&nbsp;g.</p></article>
     <article><h3>Größeres Teil</h3><div class="from"><small>ab</small> 18&nbsp;€</div><p>Gehäuse, Organizer und Teile ab etwa 150&nbsp;g oder mit langer Druckzeit.</p></article>
     <article><h3>Konstruktion</h3><div class="from">25&nbsp;€<small> / Std.</small></div><p>Nachkonstruieren nach Muster oder Skizze, wenn keine Datei vorhanden ist. Einfache Teile brauchen meist 30 bis 60 Minuten.</p></article>
+    <article><h3>Designstück &amp; Geschenk</h3><div class="from" style="font-size:30px;line-height:40px">auf Anfrage</div><p>Persönliche Stücke nach Ihrer Idee: Sie bekommen erst einen Entwurf und dann ein Angebot.</p></article>
   </div>
   <style>
-  .bsp{margin-top:36px;background:var(--pan);border-radius:12px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px}
-  .bsp .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
-  .bsp .seg button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:6px 16px;cursor:pointer}
-  .bsp .seg button[aria-pressed=true]{background:var(--spark);border-color:var(--spark);color:#1a0d00;font-weight:600}
-  .bsp .lbl{font-size:15px;font-weight:600;display:block}
-  .bsp button:focus-visible,.bsp a:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
-  .bsp .fx{list-style:none;margin:0;padding:0}
-  .bsp .fx li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
-  .bsp .fx li b{white-space:nowrap;color:var(--blue)}
-  .bsp table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
-  .bsp td,.bsp th{padding:6px 0;border-bottom:1px solid var(--line);text-align:left}
-  .bsp td:last-child,.bsp th:last-child{text-align:right;white-space:nowrap;font-weight:600}
-  .bsp th{font-weight:600;color:var(--mut);font-size:14px}
-  .bsp .box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:4px}
-  .bsp .box p{margin:0 0 12px}
-  @media(max-width:820px){.bsp{grid-template-columns:1fr}}
+  .ask{margin-top:36px;background:var(--pan);border-radius:12px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+  .ask p{margin:0 0 12px}
   </style>
-  <div class="bsp" id="rechner">
+  <div class="ask" id="angebot">
     <div>
-      <h3>So rechnen wir</h3>
-      <ul class="fx" id="b-fx"></ul>
-      <span class="lbl" style="margin-top:18px">Material</span>
-      <div class="seg" role="group" aria-label="Material" id="b-mat">
-        <button type="button" data-p="0.08" aria-pressed="true">PLA</button>
-        <button type="button" data-p="0.10">PETG</button>
-        <button type="button" data-p="0.14">ASA</button>
-        <button type="button" data-p="0.18">TPU</button>
-      </div>
-      <p class="note" id="b-matinfo" style="margin:0"></p>
+      <h3>Sie haben eine 3D-Datei?</h3>
+      <p>Schicken Sie die Datei (STL, 3MF oder STEP) per E-Mail. Wir prüfen sie und nennen Ihnen den Endpreis, bevor gedruckt wird.</p>
+      <a class="btn" href="mailto:elbtalwerk.kontakt@gmx.de?subject=3D-Druck%3A%20Datei%20f%C3%BCr%20ein%20Angebot&amp;body=Hallo%20ELBTALWERK%2C%0A%0Aanbei%20meine%203D-Datei.%0AMaterial%2FFarbe%3A%20%0ASt%C3%BCckzahl%3A%20%0AGebraucht%20bis%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">Datei per E-Mail senden</a>
     </div>
     <div>
-      <h3>Beispiele</h3>
-      <table><thead><tr><th scope="col">Teil</th><th scope="col">ungefähr</th><th scope="col">Preis</th></tr></thead><tbody id="b-tab"></tbody></table>
-      <span class="lbl" style="margin-top:22px">Haben Sie eine 3D-Datei?</span>
-      <div class="seg" role="group" aria-label="3D-Datei vorhanden" id="b-file">
-        <button type="button" data-v="ja" aria-pressed="true">Ja</button>
-        <button type="button" data-v="nein">Nein</button>
-      </div>
-      <div class="box" id="b-ja">
-        <p>Schicken Sie die Datei (STL, 3MF oder STEP) per E-Mail. Wir prüfen sie und nennen Ihnen Gewicht, Druckzeit und den Festpreis, bevor gedruckt wird.</p>
-        <a class="btn" href="mailto:elbtalwerk.kontakt@gmx.de?subject=3D-Druck%3A%20Datei%20f%C3%BCr%20ein%20Angebot&amp;body=Hallo%20ELBTALWERK%2C%0A%0Aanbei%20meine%203D-Datei.%0AMaterial%2FFarbe%3A%20%0ASt%C3%BCckzahl%3A%20%0AGebraucht%20bis%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">Datei per E-Mail senden</a>
-        <p class="note" style="margin:10px 0 0">Die Datei hängen Sie in Ihrem E-Mail-Programm an. Zu groß fürs Postfach? Einfach kurz schreiben, dann finden wir einen Weg.</p>
-      </div>
-      <div class="box" id="b-nein" hidden>
-        <p>Kein Problem: Wir konstruieren das Teil nach Muster, Foto mit Maßen oder Skizze. Dazu kommt die Konstruktion mit <b>25&nbsp;€ pro Stunde</b>, einfache Teile brauchen meist 30 bis 60 Minuten (12,50 bis 25&nbsp;€).</p>
-        <a class="btn" href="mailto:elbtalwerk.kontakt@gmx.de?subject=3D-Druck%3A%20Teil%20nachkonstruieren&amp;body=Hallo%20ELBTALWERK%2C%0A%0Aich%20brauche%20folgendes%20Teil%20(Fotos%20mit%20Ma%C3%9Fen%20oder%20Skizze%20im%20Anhang)%3A%0A%0ASt%C3%BCckzahl%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">Foto oder Skizze senden</a>
-      </div>
+      <h3>Keine Datei?</h3>
+      <p>Kein Problem: Wir konstruieren das Teil nach Muster, Foto mit Maßen oder Skizze. Dazu kommt die Konstruktion mit 25&nbsp;€ pro Stunde.</p>
+      <a class="btn" href="mailto:elbtalwerk.kontakt@gmx.de?subject=3D-Druck%3A%20Teil%20nachkonstruieren&amp;body=Hallo%20ELBTALWERK%2C%0A%0Aich%20brauche%20folgendes%20Teil%20(Fotos%20mit%20Ma%C3%9Fen%20oder%20Skizze%20im%20Anhang)%3A%0A%0ASt%C3%BCckzahl%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe%0A">Foto oder Skizze senden</a>
     </div>
-    <p class="note" style="grid-column:1/-1;margin:0">Unverbindliche Beispielpreise ohne Versand. Gewicht und Druckzeit ermitteln wir aus Ihrer Datei; den verbindlichen Festpreis bekommen Sie vor dem Druck. Mindestauftragswert 8&nbsp;€.</p>
   </div>
-  <script>
-  {const P={grund:5,std:1.5,min:8},// Einrichten je Auftrag, € je Druckstunde, Mindestauftrag
-   BSP=[["Kleinteil","20 g · 1 Std.",20,1],["Halterung","75 g · 3 Std.",75,3],["Vase","120 g · 5 Std.",120,5],["Größeres Teil","200 g · 8 Std.",200,8]],
-   INFO={"0.08":"PLA: für Deko, Geschenke und Teile im Innenraum.","0.10":"PETG: robuster und etwas wärmebeständiger, für Halterungen und Gebrauchsteile.","0.14":"ASA: UV- und wetterfest, für draußen und im Auto.","0.18":"TPU: flexibel und gummiartig, für Puffer, Dichtungen und Hüllen."};
-   const $=id=>document.getElementById(id),eur=v=>v.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
-   const mat=$("b-mat").querySelectorAll("button"),file=$("b-file").querySelectorAll("button");
-   function upd(){
-     const b=[...mat].find(x=>x.getAttribute("aria-pressed")=="true"),m=+b.dataset.p;
-     $("b-fx").innerHTML="<li><span>Einrichten und Nachbearbeiten, je Auftrag</span><b>"+eur(P.grund)+"</b></li>"+
-       "<li><span>+ Druckzeit × "+eur(P.std)+" pro Stunde</span><b></b></li>"+
-       "<li><span>+ Gewicht × "+eur(m)+" pro Gramm ("+b.textContent+")</span><b></b></li>";
-     $("b-matinfo").textContent=INFO[b.dataset.p];
-     $("b-tab").innerHTML=BSP.map(([n,d,g,h])=>"<tr><td>"+n+"</td><td>"+d+"</td><td>"+eur(Math.max(P.min,P.grund+g*m+h*P.std))+"</td></tr>").join("");
-   }
-   mat.forEach(x=>x.onclick=()=>{mat.forEach(y=>y.setAttribute("aria-pressed",y==x));upd()});
-   file.forEach(x=>x.onclick=()=>{file.forEach(y=>y.setAttribute("aria-pressed",y==x));$("b-ja").hidden=x.dataset.v!="ja";$("b-nein").hidden=x.dataset.v!="nein"});
-   upd();}
-  </script>
+  <p class="note">Alle Preise sind Richtwerte ohne Versand, der Endpreis richtet sich nach Ihrem Angebot. Mindestauftragswert 8&nbsp;€. Gemäß §&nbsp;19 UStG wird keine Umsatzsteuer berechnet.</p>
   <h3 style="margin-top:36px">Versand</h3>
   <table class="ship">
     <thead><tr><th scope="col">Versandart</th><th scope="col">Passt für</th><th scope="col">Pauschale</th></tr></thead>
@@ -303,7 +252,7 @@ a{color:var(--blue)}a:focus-visible{outline:3px solid var(--spark);outline-offse
     <span class="tag">Auf Anfrage</span>
     <h2>Schärfen</h2>
     <p>Küchenmesser, Scheren und Handwerkzeug schärfen wir in kleinen Mengen – von Hand und am Nassschleifer. Messer ab 4&nbsp;€ pro Stück.</p>
-    <p style="margin-top:12px"><a href="schaerfen.html">Preise und Rechner ansehen →</a></p>
+    <p style="margin-top:12px"><a href="schaerfen.html">Preise ansehen →</a></p>
   </article>
   <article>
     <span class="tag">Klare Linie</span>
