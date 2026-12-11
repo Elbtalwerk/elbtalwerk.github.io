@@ -4,7 +4,7 @@
    Ganze Zeile löschen = Symbol verschwindet. Reihenfolge hier = Reihenfolge auf der Seite. */
 const SOCIAL = {
   instagram:     "https://www.instagram.com/elbtalwerk/",
-  pinterest:     "https://de.pinterest.com/kaipirinhaLP/",
+  pinterest:     "https://www.pinterest.de/elbtalwerk_de/",
   facebook:      "https://www.facebook.com/profile.php?id=61597050255110",
   whatsapp:      "https://wa.me/4935247565080",
   etsy:          "",
