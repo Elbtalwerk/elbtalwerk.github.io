@@ -3,9 +3,9 @@
    Leer = Symbol wird blass als „folgt bald“ gezeigt und ist nicht anklickbar.
    Ganze Zeile löschen = Symbol verschwindet. Reihenfolge hier = Reihenfolge auf der Seite. */
 const SOCIAL = {
-  instagram:     "",
+  instagram:     "https://www.instagram.com/elbtalwerk/",
   pinterest:     "",
-  facebook:      "",
+  facebook:      "https://www.facebook.com/profile.php?id=61597050255110",
   whatsapp:      "https://wa.me/4935247565080",
   etsy:          "",
   kleinanzeigen: "",
