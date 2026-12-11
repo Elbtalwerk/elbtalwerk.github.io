@@ -6,7 +6,7 @@ const SOCIAL = {
   instagram:     "",
   pinterest:     "",
   facebook:      "",
-  whatsapp:      "",   // z. B. "https://wa.me/49176XXXXXXXX"
+  whatsapp:      "https://wa.me/4935247565080",
   etsy:          "",
   kleinanzeigen: "",
   google:        "",
