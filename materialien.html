@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Materialien für den 3D-Druck – ELBTALWERK · Kai Fischer</title>
 <link rel="icon" href="assets/signet.svg" type="image/svg+xml">
-<meta name="description" content="Welche Kunststoffe ELBTALWERK drucken kann: PLA, PETG, ASA, ABS, PC, TPU, Nylon und Carbon-Varianten – was sie sind, was sie können und wofür sie sich eignen.">
+<meta name="description" content="Welche Kunststoffe ELBTALWERK drucken kann: PLA, PETG, ASA, ABS, PC, TPU, Nylon, Carbon-Varianten und Stützmaterial – jedes Material einzeln mit Erklärung, Eigenschaften und Einsatzzweck.">
 <link rel="canonical" href="https://elbtalwerk.github.io/materialien.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
@@ -39,13 +39,13 @@ h1{font-size:clamp(40px,6vw,64px)}
 .tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl th{font-size:14px;color:var(--mut);font-weight:600}
 .scroll{overflow-x:auto}
-.mats{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:24px}
-.mats article{background:var(--pan);border-radius:12px;padding:22px;scroll-margin-top:16px}
-.mats h3{margin-bottom:4px}
-.sub{color:var(--blue);font-weight:600;margin-bottom:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chips span{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--mut)}
-dl{margin:0}dt{font-weight:700;font-size:15px;margin-top:10px}dd{margin:2px 0 0;color:var(--mut)}
+.jump{line-height:2;max-width:60em}
+.mlist{list-style:none;padding:0;margin:24px 0 0;max-width:62em}
+.mlist li{border-top:1px solid var(--line);padding:22px 0;scroll-margin-top:16px}
+.mlist h3{margin-bottom:2px}
+.sub{color:var(--blue);font-weight:600;margin-bottom:8px}
+.mlist p{margin:6px 0 0}.mlist p b{color:var(--ink)}
+.mlist p{color:var(--mut)}
 .note{color:var(--mut);font-size:15px;max-width:52em}
 footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;color:var(--mut);font-size:15px}
 @media(max-width:760px){.nav{gap:4px 14px}.nav .brand{flex-basis:100%;margin-bottom:6px}.nav a{font-size:15px;padding:6px 0}}
@@ -81,57 +81,100 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Alle Materialien im Detail</h2>
-  <div class="mats">
-    <article id="pla"><h3>PLA</h3><div class="sub">Der Allrounder für Design und Deko</div>
-      <div class="chips"><span>Innen</span><span>bis ca. 55 °C</span><span>viele Farben</span></div>
-      <dl><dt>Was es ist</dt><dd>Polylactid – ein Kunststoff, der aus nachwachsenden Rohstoffen wie Maisstärke hergestellt wird. Das meistgedruckte Material überhaupt.</dd><dt>Eigenschaften</dt><dd>Sehr maßhaltig, feine Details, glatte Oberfläche, riesige Farbauswahl. Etwas spröde und wird ab etwa 55&nbsp;°C weich – also nicht ins heiße Auto oder in die pralle Sonne.</dd><dt>Verwendung</dt><dd>Vasen (Deko), Figuren, Namensschilder, Geschenke, Fotolampenschirme, Modelle und Prototypen für drinnen.</dd></dl>
-    </article>
-    <article id="pla-varianten"><h3>PLA Matt, Seide &amp; Effekt</h3><div class="sub">PLA mit besonderer Optik</div>
-      <div class="chips"><span>Innen</span><span>Deko</span><span>edle Optik</span></div>
-      <dl><dt>Was es ist</dt><dd>Abwandlungen von PLA mit Zusätzen für eine andere Oberfläche: matt, seidig glänzend, mit Marmor-, Holz- oder Glitzer-Effekt.</dd><dt>Eigenschaften</dt><dd>Gleiche Verarbeitung wie PLA. Matt versteckt die Druckschichten besonders gut, Seide glänzt edel, Effekt-Filamente sehen aus wie Stein oder Holz.</dd><dt>Verwendung</dt><dd>Designstücke, Vasen, Geschenke und Figuren, bei denen die Oberfläche die Hauptrolle spielt.</dd></dl>
-    </article>
-    <article id="pla-cf"><h3>PLA-CF</h3><div class="sub">PLA mit Carbonfasern</div>
-      <div class="chips"><span>Innen</span><span>steif</span><span>Carbon-Optik</span></div>
-      <dl><dt>Was es ist</dt><dd>PLA, dem kurze Kohlenstofffasern beigemischt sind.</dd><dt>Eigenschaften</dt><dd>Steifer als normales PLA, edle matte Oberfläche mit leichter Carbon-Optik, sehr formstabil. Hitzebeständigkeit ähnlich wie PLA.</dd><dt>Verwendung</dt><dd>Halterungen, Rahmen, Gehäuse und Teile für drinnen, die steif und gut aussehen sollen.</dd></dl>
-    </article>
-    <article id="petg"><h3>PETG</h3><div class="sub">Robust und zäh für den Alltag</div>
-      <div class="chips"><span>Innen &amp; außen</span><span>bis ca. 70 °C</span><span>zäh</span></div>
-      <dl><dt>Was es ist</dt><dd>Ein Verwandter des Kunststoffs, aus dem Getränkeflaschen sind (PET), mit Glykol zäher gemacht.</dd><dt>Eigenschaften</dt><dd>Schlagzäh statt spröde, leicht biegsam, wasserdicht druckbar, beständig gegen viele Haushaltsreiniger. Hält bis etwa 70&nbsp;°C. Für draußen geeignet, bleicht in starker Sonne aber über die Jahre etwas aus.</dd><dt>Verwendung</dt><dd>Wasserdichte Vasen (z.&nbsp;B. ELBWELLE), Halterungen, Clips, Ersatzteile für Haushalt und Garten, Gehäuse.</dd></dl>
-    </article>
-    <article id="petg-cf"><h3>PETG-CF</h3><div class="sub">PETG mit Carbonfasern</div>
-      <div class="chips"><span>Innen &amp; außen</span><span>steif</span><span>Carbon-Optik</span></div>
-      <dl><dt>Was es ist</dt><dd>PETG mit eingemischten Kohlenstofffasern.</dd><dt>Eigenschaften</dt><dd>Steifer und formstabiler als PETG, matte Carbon-Optik, gute Chemikalienbeständigkeit.</dd><dt>Verwendung</dt><dd>Technische Halter, Werkzeugeinsätze, Abdeckungen und Teile, die sich nicht verbiegen dürfen.</dd></dl>
-    </article>
-    <article id="asa"><h3>ASA</h3><div class="sub">Für draußen: UV- und wetterfest</div>
-      <div class="chips"><span>Außen</span><span>bis ca. 95 °C</span><span>UV-fest</span></div>
-      <dl><dt>Was es ist</dt><dd>Acrylnitril-Styrol-Acrylat – ein technischer Kunststoff, der auch für Autoteile außen und Gartenmöbel verwendet wird.</dd><dt>Eigenschaften</dt><dd>Sehr UV- und wetterbeständig, bleicht kaum aus, hält Hitze bis etwa 95&nbsp;°C. Matte, hochwertige Oberfläche. Braucht die beheizte Kammer, damit sich nichts verzieht.</dd><dt>Verwendung</dt><dd>Teile für Moped, Fahrrad, Auto und Garten, Ost-Klassiker-Zubehör, Schilder und Halter für draußen.</dd></dl>
-    </article>
-    <article id="abs"><h3>ABS</h3><div class="sub">Der Klassiker aus Lego und Haushaltsgeräten</div>
-      <div class="chips"><span>Innen</span><span>bis ca. 90 °C</span><span>schlagfest</span></div>
-      <dl><dt>Was es ist</dt><dd>Acrylnitril-Butadien-Styrol – der Kunststoff, aus dem auch Legosteine und viele Gerätegehäuse sind.</dd><dt>Eigenschaften</dt><dd>Schlagfest, hitzebeständig bis etwa 90&nbsp;°C, lässt sich gut schleifen und kleben. Nicht so UV-fest wie ASA, deshalb eher für drinnen.</dd><dt>Verwendung</dt><dd>Gehäuse, Ersatzteile für Haushaltsgeräte und Teile, die geschliffen oder geklebt werden sollen.</dd></dl>
-    </article>
-    <article id="pc"><h3>PC</h3><div class="sub">Polycarbonat: hart im Nehmen</div>
-      <div class="chips"><span>Innen &amp; außen</span><span>bis ca. 115 °C</span><span>sehr zäh</span></div>
-      <dl><dt>Was es ist</dt><dd>Polycarbonat – derselbe Werkstoff wie in Schutzbrillen und Lampenabdeckungen.</dd><dt>Eigenschaften</dt><dd>Sehr schlagzäh und fest, hält Hitze bis etwa 115&nbsp;°C. Anspruchsvoll im Druck, gelingt nur mit beheizter Kammer.</dd><dt>Verwendung</dt><dd>Hoch belastete Halterungen, Gehäuse und Teile in warmer Umgebung.</dd></dl>
-    </article>
-    <article id="tpu"><h3>TPU</h3><div class="sub">Flexibel wie Gummi</div>
-      <div class="chips"><span>Innen &amp; außen</span><span>flexibel</span><span>rutschfest</span></div>
-      <dl><dt>Was es ist</dt><dd>Thermoplastisches Polyurethan – ein gummiartiger, biegsamer Kunststoff.</dd><dt>Eigenschaften</dt><dd>Elastisch, rutschfest, dämpft Stöße und Vibrationen, abriebfest. Es gibt weichere und härtere Sorten.</dd><dt>Verwendung</dt><dd>Dichtungen ohne Druck- und Sicherheitsbezug, Puffer, Füße, Griffe, Schutzhüllen, Kabelschutz – auch kombiniert mit festem Material in einem Teil.</dd></dl>
-    </article>
-    <article id="pa"><h3>PA (Nylon) &amp; PA-CF</h3><div class="sub">Technisch belastbar</div>
-      <div class="chips"><span>Innen &amp; außen</span><span>sehr fest</span><span>verschleißfest</span></div>
-      <dl><dt>Was es ist</dt><dd>Polyamid, bekannt als Nylon – oft mit Carbon- oder Glasfasern verstärkt.</dd><dt>Eigenschaften</dt><dd>Sehr fest, zäh und verschleißfest, gleitet gut. Mit Fasern auch sehr steif und hitzebeständig (je nach Sorte deutlich über 100&nbsp;°C). Nimmt Feuchtigkeit auf und muss deshalb trocken verarbeitet werden.</dd><dt>Verwendung</dt><dd>Zahnräder, Buchsen, Gleitteile, stark belastete Halter und Funktionsteile.</dd></dl>
-    </article>
-    <article id="hochleistung"><h3>PAHT-CF, PET-CF &amp; PPA-CF</h3><div class="sub">Hochleistungs-Kunststoffe</div>
-      <div class="chips"><span>Spezial</span><span>sehr hitzefest</span><span>auf Anfrage</span></div>
-      <dl><dt>Was es ist</dt><dd>Faserverstärkte technische Kunststoffe für besonders hohe Ansprüche.</dd><dt>Eigenschaften</dt><dd>Sehr steif, formstabil und hitzebeständig, nehmen weniger Feuchtigkeit auf als normales Nylon. Teuer und nur sinnvoll, wenn es wirklich darauf ankommt.</dd><dt>Verwendung</dt><dd>Funktionsteile mit hoher Belastung oder Wärme, Vorrichtungen und Lehren.</dd></dl>
-    </article>
-    <article id="stuetze"><h3>PVA &amp; Stützmaterial</h3><div class="sub">Hilfsmaterial für schwierige Formen</div>
-      <div class="chips"><span>Hilfsmaterial</span><span>löslich</span><span>saubere Flächen</span></div>
-      <dl><dt>Was es ist</dt><dd>Spezielle Materialien, die nur während des Drucks gebraucht werden: PVA löst sich in Wasser auf, Stützmaterial für PLA und PETG lässt sich sauber abbrechen.</dd><dt>Eigenschaften</dt><dd>Ermöglicht Überhänge, Hohlräume und ineinander liegende Teile, die sonst nicht druckbar wären. Die zweite Düse druckt es gleichzeitig mit.</dd><dt>Verwendung</dt><dd>Figuren, verschachtelte Formen und Teile mit sauberer Unterseite. Bleibt nicht im fertigen Stück.</dd></dl>
-    </article>
-  </div>
+  <h2>Alle Materialien einzeln</h2>
+  <p class="jump"><a href="#pla">PLA</a> · <a href="#pla-matt">PLA Matt</a> · <a href="#pla-seide">PLA Seide (Silk)</a> · <a href="#pla-effekt">PLA mit Effekt</a> · <a href="#pla-cf">PLA-CF</a> · <a href="#petg">PETG</a> · <a href="#petg-cf">PETG-CF</a> · <a href="#asa">ASA</a> · <a href="#abs">ABS</a> · <a href="#pc">PC</a> · <a href="#tpu">TPU</a> · <a href="#pa">PA (Nylon)</a> · <a href="#pa-cf">PA-CF</a> · <a href="#paht-cf">PAHT-CF</a> · <a href="#pet-cf">PET-CF</a> · <a href="#ppa-cf">PPA-CF</a> · <a href="#pva">PVA</a> · <a href="#stuetze">Stützmaterial für PLA &amp; PETG</a></p>
+  <ul class="mlist">
+    <li id="pla"><h3>PLA:</h3><div class="sub">Allrounder für Design und Deko</div>
+      <p><b>Was es ist:</b> Polylactid, ein Kunststoff aus nachwachsenden Rohstoffen wie Maisstärke. Das meistgedruckte Material überhaupt.</p>
+      <p><b>Eigenschaften:</b> Sehr maßhaltig, feine Details, glatte Oberfläche, riesige Farbauswahl. Etwas spröde, wird ab etwa 55&nbsp;°C weich – nicht ins heiße Auto oder in die pralle Sonne.</p>
+      <p><b>Einsatzzweck:</b> Figuren, Namensschilder, Geschenke, Fotolampenschirme, Deko, Modelle und Prototypen für drinnen.</p>
+    </li>
+    <li id="pla-matt"><h3>PLA Matt:</h3><div class="sub">PLA mit samtig matter Oberfläche</div>
+      <p><b>Was es ist:</b> PLA mit Zusätzen, die das Licht streuen und den Glanz nehmen.</p>
+      <p><b>Eigenschaften:</b> Druckschichten fallen kaum auf, edle Optik ohne Spiegelungen, warme Farbtöne. Sonst wie PLA: maßhaltig, für drinnen.</p>
+      <p><b>Einsatzzweck:</b> Designstücke, Vasen für Trockenblumen, Figuren, Schilder und Geschenke mit ruhigem, hochwertigem Look.</p>
+    </li>
+    <li id="pla-seide"><h3>PLA Seide (Silk):</h3><div class="sub">PLA mit seidigem Glanz</div>
+      <p><b>Was es ist:</b> PLA mit Zusätzen, die einen metallisch-seidigen Schimmer erzeugen, auch zwei- und dreifarbig.</p>
+      <p><b>Eigenschaften:</b> Auffälliger Glanz, verdeckt Druckrillen, etwas weniger fest als normales PLA. Für drinnen.</p>
+      <p><b>Einsatzzweck:</b> Deko, Vasen, Pokale, Geschenke und Hingucker, bei denen die Oberfläche glänzen soll.</p>
+    </li>
+    <li id="pla-effekt"><h3>PLA mit Effekt:</h3><div class="sub">Marmor-, Holz- oder Glitzer-Optik</div>
+      <p><b>Was es ist:</b> PLA mit eingemischten Partikeln, etwa Holzfasern, Steinoptik oder Glitzer.</p>
+      <p><b>Eigenschaften:</b> Sieht aus wie Stein oder Holz bzw. funkelt. Verarbeitung wie PLA, Holz-PLA lässt sich sogar schleifen.</p>
+      <p><b>Einsatzzweck:</b> Vasen, Schalen, Andenken, Figuren und Geschenke mit besonderer Optik.</p>
+    </li>
+    <li id="pla-cf"><h3>PLA-CF:</h3><div class="sub">PLA mit Carbonfasern</div>
+      <p><b>Was es ist:</b> PLA, dem kurze Kohlenstofffasern beigemischt sind.</p>
+      <p><b>Eigenschaften:</b> Steifer als normales PLA, matte Carbon-Optik, sehr formstabil. Hitzebeständigkeit ähnlich wie PLA.</p>
+      <p><b>Einsatzzweck:</b> Halterungen, Rahmen, Gehäuse und Teile für drinnen, die steif sein und gut aussehen sollen.</p>
+    </li>
+    <li id="petg"><h3>PETG:</h3><div class="sub">Robust und zäh für den Alltag</div>
+      <p><b>Was es ist:</b> Ein Verwandter des Flaschenkunststoffs PET, mit Glykol zäher gemacht.</p>
+      <p><b>Eigenschaften:</b> Schlagzäh statt spröde, leicht biegsam, wasserdicht druckbar, beständig gegen viele Haushaltsreiniger. Hält bis etwa 70&nbsp;°C. Auch draußen nutzbar, bleicht in starker Sonne aber über die Jahre etwas aus.</p>
+      <p><b>Einsatzzweck:</b> Wasserdichte Vasen (z.&nbsp;B. ELBWELLE), Halterungen, Clips, Ersatzteile für Haushalt und Garten, Gehäuse.</p>
+    </li>
+    <li id="petg-cf"><h3>PETG-CF:</h3><div class="sub">PETG mit Carbonfasern</div>
+      <p><b>Was es ist:</b> PETG mit eingemischten Kohlenstofffasern.</p>
+      <p><b>Eigenschaften:</b> Steifer und formstabiler als PETG, matte Carbon-Optik, gute Chemikalienbeständigkeit.</p>
+      <p><b>Einsatzzweck:</b> Technische Halter, Werkzeugeinsätze, Abdeckungen und Teile, die sich nicht verbiegen dürfen.</p>
+    </li>
+    <li id="asa"><h3>ASA:</h3><div class="sub">UV- und wetterfest für draußen</div>
+      <p><b>Was es ist:</b> Acrylnitril-Styrol-Acrylat, ein technischer Kunststoff, der auch für Außenteile an Autos und für Gartenmöbel verwendet wird.</p>
+      <p><b>Eigenschaften:</b> Sehr UV- und wetterbeständig, bleicht kaum aus, hält Hitze bis etwa 95&nbsp;°C, matte Oberfläche. Braucht die beheizte Kammer, damit sich nichts verzieht.</p>
+      <p><b>Einsatzzweck:</b> Teile für Moped, Fahrrad, Auto und Garten, Ost-Klassiker-Zubehör, Schilder und Halter für draußen.</p>
+    </li>
+    <li id="abs"><h3>ABS:</h3><div class="sub">Der Klassiker aus Haushaltsgeräten</div>
+      <p><b>Was es ist:</b> Acrylnitril-Butadien-Styrol, der Kunststoff vieler Gerätegehäuse und Spielzeugbausteine.</p>
+      <p><b>Eigenschaften:</b> Schlagfest, hitzebeständig bis etwa 90&nbsp;°C, lässt sich gut schleifen und kleben. Weniger UV-fest als ASA, daher eher für drinnen.</p>
+      <p><b>Einsatzzweck:</b> Gehäuse, Ersatzteile für Haushaltsgeräte und Teile, die geschliffen oder geklebt werden sollen.</p>
+    </li>
+    <li id="pc"><h3>PC:</h3><div class="sub">Polycarbonat: hart im Nehmen</div>
+      <p><b>Was es ist:</b> Polycarbonat, derselbe Werkstoff wie in Schutzbrillen und Lampenabdeckungen.</p>
+      <p><b>Eigenschaften:</b> Sehr schlagzäh und fest, hält Hitze bis etwa 115&nbsp;°C. Anspruchsvoll, gelingt nur mit beheizter Kammer.</p>
+      <p><b>Einsatzzweck:</b> Hoch belastete Halterungen, Gehäuse und Teile in warmer Umgebung.</p>
+    </li>
+    <li id="tpu"><h3>TPU:</h3><div class="sub">Flexibel wie Gummi</div>
+      <p><b>Was es ist:</b> Thermoplastisches Polyurethan, ein gummiartiger, biegsamer Kunststoff in weicheren und härteren Sorten.</p>
+      <p><b>Eigenschaften:</b> Elastisch, rutschfest, dämpft Stöße und Vibrationen, abriebfest.</p>
+      <p><b>Einsatzzweck:</b> Puffer, Füße, Griffe, Schutzhüllen, Kabelschutz und Dichtungen ohne Druck- und Sicherheitsbezug – auch kombiniert mit festem Material in einem Teil.</p>
+    </li>
+    <li id="pa"><h3>PA (Nylon):</h3><div class="sub">Zäh und verschleißfest</div>
+      <p><b>Was es ist:</b> Polyamid, bekannt als Nylon.</p>
+      <p><b>Eigenschaften:</b> Sehr zäh und verschleißfest, gleitet gut, leicht flexibel. Nimmt Feuchtigkeit aus der Luft auf und wird deshalb trocken verarbeitet.</p>
+      <p><b>Einsatzzweck:</b> Zahnräder, Buchsen, Gleitteile, Scharniere und stark beanspruchte Funktionsteile.</p>
+    </li>
+    <li id="pa-cf"><h3>PA-CF:</h3><div class="sub">Nylon mit Carbonfasern</div>
+      <p><b>Was es ist:</b> Polyamid mit eingemischten Kohlenstofffasern.</p>
+      <p><b>Eigenschaften:</b> Sehr steif und fest, formstabil und hitzebeständig deutlich über 100&nbsp;°C, matte Oberfläche.</p>
+      <p><b>Einsatzzweck:</b> Belastete Halter, Vorrichtungen, Werkzeugteile und Funktionsteile in warmer Umgebung.</p>
+    </li>
+    <li id="paht-cf"><h3>PAHT-CF:</h3><div class="sub">Hochtemperatur-Nylon mit Carbonfasern</div>
+      <p><b>Was es ist:</b> Ein besonders hitzefestes Polyamid mit Kohlenstofffasern.</p>
+      <p><b>Eigenschaften:</b> Sehr steif, sehr hitzebeständig, nimmt weniger Feuchtigkeit auf als normales Nylon.</p>
+      <p><b>Einsatzzweck:</b> Funktionsteile mit hoher Belastung und Wärme. Spezialmaterial, nur wenn es wirklich darauf ankommt.</p>
+    </li>
+    <li id="pet-cf"><h3>PET-CF:</h3><div class="sub">PET mit Carbonfasern</div>
+      <p><b>Was es ist:</b> Technisches PET mit Kohlenstofffasern.</p>
+      <p><b>Eigenschaften:</b> Sehr formstabil und hitzebeständig, nimmt kaum Feuchtigkeit auf, maßhaltig.</p>
+      <p><b>Einsatzzweck:</b> Präzise Funktionsteile, Vorrichtungen und Lehren. Spezialmaterial.</p>
+    </li>
+    <li id="ppa-cf"><h3>PPA-CF:</h3><div class="sub">Hochleistungs-Polyamid mit Carbonfasern</div>
+      <p><b>Was es ist:</b> Polyphthalamid mit Kohlenstofffasern, das anspruchsvollste Material, das wir drucken können.</p>
+      <p><b>Eigenschaften:</b> Extrem steif und hitzefest, chemikalienbeständig. Teuer.</p>
+      <p><b>Einsatzzweck:</b> Technische Teile mit sehr hohen Anforderungen an Hitze und Festigkeit. Spezialmaterial.</p>
+    </li>
+    <li id="pva"><h3>PVA:</h3><div class="sub">Wasserlösliches Stützmaterial</div>
+      <p><b>Was es ist:</b> Polyvinylalkohol, ein Kunststoff, der sich in Wasser auflöst.</p>
+      <p><b>Eigenschaften:</b> Wird nur während des Drucks als Stütze gebraucht und danach im Wasserbad entfernt. Ermöglicht Hohlräume und ineinander liegende Teile.</p>
+      <p><b>Einsatzzweck:</b> Komplexe Figuren und verschachtelte Formen. Bleibt nicht im fertigen Stück.</p>
+    </li>
+    <li id="stuetze"><h3>Stützmaterial für PLA &amp; PETG:</h3><div class="sub">Abbrechbare Stützen</div>
+      <p><b>Was es ist:</b> Ein Hilfsmaterial, das am Hauptmaterial nur schwach haftet.</p>
+      <p><b>Eigenschaften:</b> Lässt sich nach dem Druck sauber abbrechen und hinterlässt glatte Unterseiten. Die zweite Düse druckt es gleichzeitig mit.</p>
+      <p><b>Einsatzzweck:</b> Überhänge, Figuren und Teile mit sauberer Unterseite. Bleibt nicht im fertigen Stück.</p>
+    </li>
+  </ul>
 </div></section>
 
 <section class="band" style="background:var(--pan)"><div class="wrap">
